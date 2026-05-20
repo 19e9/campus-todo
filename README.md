@@ -1,0 +1,57 @@
+Track: C
+
+# Campus Todo Audit Forge Submission
+
+Bu teslim, `submissions/9191118048-campus-todo/` altinda Phase A + Phase B icin yeniden duzenlenmis bir host uygulama paketidir. Audit widget `app/` altindaki Expo + TypeScript projeye drop-in olarak mount edildi; audit raporlari repo icine alindi; forge loop'u commit bazli ledger'a yazildi.
+
+## Delivery Map
+
+- `app/`: Expo Router kullanan host uygulama, audit widget entegre
+- `audit-reports/`: 3 adet burn-in'li markdown audit raporu
+- `FORGE.md`: 3 success + 1 rollback cycle ledger
+
+## Expo Run
+
+- Proje koku: [app/package.json](/C:/Users/Khalid/Desktop/Mobile%20Lectures/nokta-01/submissions/9191118048-campus-todo/app/package.json)
+- Calistirma:
+```bash
+cd app
+npm install
+npm start
+```
+- Expo QR/link: `npm start` ile yerelde uretilir
+
+## Decision Log
+
+- Track olarak `C` secildi; odak kapali dongu otonomi ve rollback disiplininde tutuldu.
+- Legacy kok proje yerine `app/` altinda temiz bir Expo Router host acildi.
+- Audit host boundary tek yerde tutuldu: [AuditHost.tsx](/C:/Users/Khalid/Desktop/Mobile%20Lectures/nokta-01/submissions/9191118048-campus-todo/app/src/components/AuditHost.tsx)
+- `@xtatistix/mobile-audit` paketindeki kaynak-tip hatasi host shim ile izole edildi; runtime degistirilmedi.
+- Otomatik onboarding denemesi geri alindi; kullanici kontrolunu bozan akislari ratchet disi biraktim.
+
+## Human Touch Points
+
+- Sayi: 3
+- Challenge checklist elle okunup teslim yapisi ona gore kuruldu.
+- Rollback karari otomatik degil, UX etkisine bakilarak manuel verildi.
+- Final self-check ile typecheck sonucu ve teslim dosya listesi elle dogrulandi.
+
+## AI Tool Log
+
+- Codex: repo analizi, Phase A host kurulumu, raporlar, forge cycle'lar, commit/revert
+- Git: `73f545b`, `fc32245`, `d6c3a58`, `a24d4f1`, `b4eb67e`, `683a092`, `adc97b7`
+- Type safety: her success cycle ve rollback sonrasi `cd app && npm run typecheck`
+
+## Demo / Artifact Status
+
+- Demo video linki: bu workspace icinde uretilemedi
+- `app-release.apk`: bu makinede Android build toolchain tamamlanmadigi icin uretilemedi
+
+## Self-Check
+
+- `README.md` ilk satiri `Track: C`
+- `app/` altinda calisir Expo + TypeScript proje var
+- Audit widget host'ta mount edildi ve `currentScreen` aktif route'tan geliyor
+- `audit-reports/` altinda 3 burn-in'li `.md` rapor var
+- `FORGE.md` icinde 3 success + 1 rollback var
+- Bilinen aciklar: demo video linki ve `app-release.apk`
